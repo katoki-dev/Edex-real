@@ -1,0 +1,374 @@
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --c-bg:        #030a0a;
+  --c-bg2:       #071414;
+  --c-primary:   #00ffe1;
+  --c-primary2:  #00c4ac;
+  --c-accent:    #00ff88;
+  --c-dim:       #1a4a44;
+  --c-border:    #0d3d35;
+  --c-warn:      #ff9900;
+  --c-danger:    #ff3366;
+  --c-text:      #b0fff0;
+  --c-text2:     #80cfc5;
+  --border-w:    1px;
+  --radius:      2px;
+  --font-mono:   'Cascadia Code', 'JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', monospace;
+  --font-ui:     'Segoe UI', 'Ubuntu', 'Helvetica Neue', sans-serif;
+  --glow:        0 0 6px var(--c-primary), 0 0 14px rgba(0,255,225,0.15);
+  --glow-sm:     0 0 4px rgba(0,255,225,0.4);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  user-select: none;
+}
+
+/* ─── Scanlines ─────────────────────────────────────────────────────────────── */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  animation: scanroll 8s linear infinite;
+}
+@keyframes scanroll {
+  from { background-position-y: 0; }
+  to   { background-position-y: 100px; }
+}
+
+/* ─── Title Bar ─────────────────────────────────────────────────────────────── */
+#titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  background: #000e0c;
+  border-bottom: var(--border-w) solid var(--c-border);
+  padding: 0 8px;
+  -webkit-app-region: drag;
+  flex-shrink: 0;
+}
+.drag-region { display: flex; align-items: center; gap: 18px; flex: 1; }
+.title-logo {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--c-primary);
+  text-shadow: var(--glow-sm);
+  font-weight: 700;
+}
+.title-clock { font-size: 11px; color: var(--c-text2); letter-spacing: 2px; }
+
+#titlebar-controls {
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+#titlebar-controls button {
+  width: 22px; height: 22px;
+  border-radius: var(--radius);
+  border: var(--border-w) solid var(--c-border);
+  background: var(--c-bg2);
+  color: var(--c-text2);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+#titlebar-controls button:hover { background: var(--c-dim); color: var(--c-primary); box-shadow: var(--glow-sm); }
+#btn-close:hover { background: #4d0022 !important; color: var(--c-danger) !important; }
+
+/* ─── App Layout ─────────────────────────────────────────────────────────────── */
+#app {
+  display: grid;
+  grid-template-columns: 220px 1fr 240px;
+  grid-template-rows: 1fr;
+  height: calc(100vh - 32px - 28px);
+  gap: 4px;
+  padding: 4px;
+  overflow: hidden;
+}
+
+/* ─── Panels ─────────────────────────────────────────────────────────────────── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-dim) transparent;
+}
+.panel::-webkit-scrollbar { width: 4px; }
+.panel::-webkit-scrollbar-thumb { background: var(--c-dim); border-radius: 2px; }
+
+.panel-block {
+  background: var(--c-bg2);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 8px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.panel-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,255,225,0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.panel-title {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--c-primary);
+  text-shadow: var(--glow-sm);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-title span { font-size: 11px; color: var(--c-accent); }
+.panel-title .dim { color: var(--c-text2); font-size: 10px; }
+
+/* ─── KV Grid ────────────────────────────────────────────────────────────────── */
+.kv-grid { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; }
+.kv-grid .k { color: var(--c-text2); font-size: 10px; white-space: nowrap; }
+.kv-grid .v { color: var(--c-text); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ─── Mini Charts ────────────────────────────────────────────────────────────── */
+.mini-chart {
+  width: 100%;
+  height: 52px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ─── CPU Cores ──────────────────────────────────────────────────────────────── */
+.cores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(24px, 1fr));
+  gap: 3px;
+  margin-top: 4px;
+}
+.core-bar {
+  background: var(--c-dim);
+  border-radius: 1px;
+  height: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.core-bar-fill {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, var(--c-primary), var(--c-accent));
+  transition: height 0.4s ease;
+}
+.core-bar-label {
+  position: absolute;
+  top: 2px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 7px;
+  color: rgba(255,255,255,0.7);
+  z-index: 1;
+}
+
+/* ─── Disk Bars ───────────────────────────────────────────────────────────────── */
+.disk-entry { margin-bottom: 6px; }
+.disk-label { font-size: 9px; color: var(--c-text2); margin-bottom: 2px; display: flex; justify-content: space-between; }
+.disk-bar-track { height: 6px; background: var(--c-dim); border-radius: 2px; overflow: hidden; }
+.disk-bar-fill { height: 100%; background: linear-gradient(to right, var(--c-primary2), var(--c-primary)); transition: width 0.4s ease; }
+.disk-bar-fill.warn { background: linear-gradient(to right, #c47a00, var(--c-warn)); }
+.disk-bar-fill.danger { background: linear-gradient(to right, #991133, var(--c-danger)); }
+
+/* ─── Terminal Center Panel ───────────────────────────────────────────────────── */
+#panel-center {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg2);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+#terminal-tabs {
+  display: flex;
+  background: #000e0c;
+  border-bottom: var(--border-w) solid var(--c-border);
+  padding: 3px 4px 0;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.tab-btn {
+  background: var(--c-bg);
+  border: var(--border-w) solid var(--c-border);
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  color: var(--c-text2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.tab-btn:hover { background: var(--c-dim); color: var(--c-primary); }
+.tab-btn.active {
+  background: var(--c-bg2);
+  color: var(--c-primary);
+  border-color: var(--c-primary2);
+  text-shadow: var(--glow-sm);
+}
+
+#terminal-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.term-pane {
+  position: absolute;
+  inset: 0;
+  padding: 4px;
+  display: none;
+  overflow: hidden;
+}
+.term-pane.active { display: flex; }
+.term-pane .xterm { flex: 1; overflow: hidden; }
+.term-pane .xterm-viewport { overflow-y: auto !important; }
+
+/* Make xterm viewport background transparent to let our bg show */
+.xterm { background: transparent !important; }
+.xterm-screen { background: transparent !important; }
+
+/* ─── File System Panel ──────────────────────────────────────────────────────── */
+#block-fs { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#fs-path-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+  background: var(--c-bg);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 2px 6px;
+}
+#fs-up-btn {
+  background: none;
+  border: none;
+  color: var(--c-primary);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 2px;
+  transition: text-shadow 0.15s;
+}
+#fs-up-btn:hover { text-shadow: var(--glow-sm); }
+#fs-current-path {
+  font-size: 10px;
+  color: var(--c-text2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#fs-list {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-dim) transparent;
+}
+#fs-list::-webkit-scrollbar { width: 3px; }
+#fs-list::-webkit-scrollbar-thumb { background: var(--c-dim); }
+
+.fs-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 11px;
+  transition: background 0.1s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fs-entry:hover { background: rgba(0,255,225,0.06); }
+.fs-entry.selected { background: rgba(0,255,225,0.12); color: var(--c-primary); }
+.fs-entry .fs-icon { width: 14px; flex-shrink: 0; text-align: center; font-size: 11px; }
+.fs-entry .fs-name { overflow: hidden; text-overflow: ellipsis; }
+.fs-entry.dir { color: var(--c-accent); }
+.fs-entry.symlink { color: var(--c-warn); font-style: italic; }
+.fs-entry.file { color: var(--c-text); }
+
+/* ─── Selected Info ──────────────────────────────────────────────────────────── */
+#block-info-box { flex-shrink: 0; }
+
+/* ─── Footer / Keyboard Bar ──────────────────────────────────────────────────── */
+#kbd-bar {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+  background: #000e0c;
+  border-top: var(--border-w) solid var(--c-border);
+  font-size: 10px;
+  color: var(--c-text2);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.kbd-item { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.kbd-sep { color: var(--c-border); }
+kbd {
+  background: var(--c-dim);
+  border: var(--border-w) solid var(--c-primary2);
+  border-radius: 2px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--c-primary);
+}
+#status-bar {
+  margin-left: auto;
+  color: var(--c-primary);
+  text-shadow: var(--glow-sm);
+  letter-spacing: 2px;
+  font-size: 10px;
+  animation: blink-status 4s ease-in-out infinite;
+}
+@keyframes blink-status {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.4; }
+}
+
+/* ─── Glow animations ────────────────────────────────────────────────────────── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(0,255,225,0.2); }
+  50%       { box-shadow: 0 0 12px rgba(0,255,225,0.5); }
+}
+.panel-block:focus-within { animation: glow-pulse 2s ease-in-out infinite; }
+
+/* ─── Scrollbars ─────────────────────────────────────────────────────────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-dim) transparent;
+}
+
+/* ─── Utility ────────────────────────────────────────────────────────────────── */
+.dim { opacity: 0.6; }
+.hidden { display: none !important; }

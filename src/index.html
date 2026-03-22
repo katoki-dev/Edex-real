@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eDEX-REAL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- xterm CSS -->
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
+</head>
+<body>
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Title bar / drag region -->
+  <header id="titlebar">
+    <div id="titlebar-drag" class="drag-region">
+      <span class="title-logo">eDEX-REAL</span>
+      <span id="clock" class="title-clock"></span>
+    </div>
+    <div id="titlebar-controls">
+      <button id="btn-minimize" title="Minimize">&#x2013;</button>
+      <button id="btn-maximize" title="Maximize">&#x25A1;</button>
+      <button id="btn-close" title="Close">&#x2715;</button>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main id="app">
+
+    <!-- LEFT COLUMN: System Info -->
+    <aside id="panel-left" class="panel">
+      <section class="panel-block" id="block-os">
+        <h2 class="panel-title">SYSTEM</h2>
+        <div class="kv-grid" id="os-info"></div>
+      </section>
+
+      <section class="panel-block" id="block-cpu">
+        <h2 class="panel-title">CPU <span id="cpu-load-pct">0%</span>
+          <span id="cpu-temp" class="dim"></span>
+        </h2>
+        <canvas id="cpu-chart" class="mini-chart"></canvas>
+        <div id="cpu-cores" class="cores-grid"></div>
+      </section>
+
+      <section class="panel-block" id="block-ram">
+        <h2 class="panel-title">RAM <span id="ram-pct">0%</span></h2>
+        <canvas id="ram-chart" class="mini-chart"></canvas>
+        <div class="kv-grid" id="ram-info"></div>
+      </section>
+
+      <section class="panel-block" id="block-net">
+        <h2 class="panel-title">NETWORK</h2>
+        <canvas id="net-chart" class="mini-chart"></canvas>
+        <div class="kv-grid" id="net-info"></div>
+      </section>
+
+      <section class="panel-block" id="block-disk">
+        <h2 class="panel-title">DISK</h2>
+        <div id="disk-info"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER: Terminals -->
+    <section id="panel-center">
+      <div id="terminal-tabs">
+        <button class="tab-btn active" data-tid="t1">TERM 1</button>
+        <button class="tab-btn" data-tid="t2">TERM 2</button>
+        <button class="tab-btn" data-tid="t3">TERM 3</button>
+        <button class="tab-btn" data-tid="t4">TERM 4</button>
+      </div>
+      <div id="terminal-container">
+        <div class="term-pane active" id="pane-t1"></div>
+        <div class="term-pane" id="pane-t2"></div>
+        <div class="term-pane" id="pane-t3"></div>
+        <div class="term-pane" id="pane-t4"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: File System -->
+    <aside id="panel-right" class="panel">
+      <section class="panel-block" id="block-fs">
+        <h2 class="panel-title">FILE SYSTEM</h2>
+        <div id="fs-path-bar">
+          <button id="fs-up-btn" title="Go up">&#x2191;</button>
+          <span id="fs-current-path">/</span>
+        </div>
+        <div id="fs-list"></div>
+      </section>
+
+      <section class="panel-block" id="block-info-box">
+        <h2 class="panel-title">SELECTED</h2>
+        <div class="kv-grid" id="selected-info"></div>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- Keyboard hint bar -->
+  <footer id="kbd-bar">
+    <span class="kbd-item"><kbd>Ctrl+Tab</kbd> Next terminal</span>
+    <span class="kbd-item"><kbd>Ctrl+Shift+C</kbd> Copy</span>
+    <span class="kbd-item"><kbd>Ctrl+Shift+V</kbd> Paste</span>
+    <span class="kbd-item"><kbd>Ctrl+Shift+N</kbd> New terminal</span>
+    <span class="kbd-sep">|</span>
+    <span id="status-bar">READY</span>
+  </footer>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
