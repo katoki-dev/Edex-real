@@ -1,0 +1,385 @@
+/* ─── Ubuntu / eDEX-REAL GTK Theme ─────────────────────────────────────────── */
+
+/* ── Global resets ─────────────────────────────────────────────────────────── */
+* {
+    font-family: "Ubuntu Mono", "Noto Mono", "Monospace";
+}
+
+/* ── Root window ───────────────────────────────────────────────────────────── */
+.edex-window {
+    background-color: #030a0a;
+    color: #b0fff0;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BOOT: GRUB
+══════════════════════════════════════════════════════════════════════════════ */
+.grub-root {
+    background-color: #000000;
+    color: #c0c0c0;
+}
+.grub-header {
+    color: #ffffff;
+    font-size: 13px;
+}
+.grub-entry {
+    color: #c0c0c0;
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 0;
+}
+.grub-entry-selected {
+    background-color: #4a6fa5;
+    color: #ffffff;
+    font-size: 13px;
+    padding: 2px 8px;
+    border-radius: 0;
+}
+.grub-footer {
+    color: #808080;
+    font-size: 12px;
+}
+.grub-countdown {
+    color: #e8d44d;
+    font-size: 12px;
+}
+.grub-hint {
+    color: #5888c4;
+    font-size: 11px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BOOT: SPLASH
+══════════════════════════════════════════════════════════════════════════════ */
+.splash-root {
+    background-color: #2C001E;
+}
+.splash-title {
+    color: #ffffff;
+    font-family: "Ubuntu", "Sans";
+    font-size: 26px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+.splash-subtitle {
+    color: #dd4814;
+    font-family: "Ubuntu", "Sans";
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+.splash-dot {
+    color: #aaaaaa;
+    font-size: 28px;
+}
+.splash-dot-active {
+    color: #ffffff;
+    font-size: 28px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BOOT: LOGIN  (GDM-style)
+══════════════════════════════════════════════════════════════════════════════ */
+.login-root {
+    background-color: #1a0a12;
+}
+.login-card {
+    background-color: rgba(30, 12, 22, 0.92);
+    border: 1px solid rgba(221, 72, 20, 0.35);
+    border-radius: 8px;
+    padding: 32px 40px;
+}
+.login-avatar {
+    background-color: #3d1a2a;
+    border-radius: 999px;
+    border: 2px solid #dd4814;
+    color: #dd4814;
+    font-size: 42px;
+    min-width: 80px;
+    min-height: 80px;
+}
+.login-username-label {
+    color: #ffffff;
+    font-family: "Ubuntu", "Sans";
+    font-size: 18px;
+    font-weight: 300;
+}
+.login-hostname-label {
+    color: #aaaaaa;
+    font-family: "Ubuntu", "Sans";
+    font-size: 12px;
+}
+.login-entry {
+    background-color: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 4px;
+    color: #ffffff;
+    padding: 6px 12px;
+    font-size: 14px;
+    caret-color: #dd4814;
+}
+.login-entry:focus {
+    border-color: #dd4814;
+    box-shadow: 0 0 0 2px rgba(221,72,20,0.25);
+}
+.login-button {
+    background: linear-gradient(to bottom, #e95420, #c34113);
+    border: none;
+    border-radius: 4px;
+    color: #ffffff;
+    font-family: "Ubuntu", "Sans";
+    font-size: 14px;
+    padding: 7px 24px;
+    min-width: 90px;
+}
+.login-button:hover {
+    background: linear-gradient(to bottom, #f0632c, #d94f1e);
+}
+.login-button:active {
+    background-color: #a03510;
+}
+.login-error {
+    color: #ff6b6b;
+    font-size: 12px;
+}
+.login-time {
+    color: #ffffff;
+    font-family: "Ubuntu", "Sans";
+    font-size: 48px;
+    font-weight: 100;
+}
+.login-date {
+    color: #cccccc;
+    font-family: "Ubuntu", "Sans";
+    font-size: 16px;
+    font-weight: 300;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DESKTOP: TOP PANEL
+══════════════════════════════════════════════════════════════════════════════ */
+.top-panel {
+    background-color: rgba(3, 10, 10, 0.96);
+    border-bottom: 1px solid #0d3d35;
+    min-height: 28px;
+    padding: 0 8px;
+}
+.panel-activities {
+    background: none;
+    border: none;
+    color: #00ffe1;
+    font-family: "Ubuntu", "Sans";
+    font-size: 13px;
+    font-weight: 500;
+    padding: 2px 12px;
+    letter-spacing: 1px;
+}
+.panel-activities:hover {
+    background-color: rgba(0,255,225,0.08);
+}
+.panel-app-menu {
+    background: none;
+    border: none;
+    color: #b0fff0;
+    font-size: 13px;
+    padding: 2px 8px;
+}
+.panel-clock {
+    color: #00ffe1;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+.panel-indicator {
+    background: none;
+    border: none;
+    color: #b0fff0;
+    font-size: 14px;
+    padding: 2px 4px;
+}
+.panel-indicator:hover {
+    color: #00ffe1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   DESKTOP: MAIN AREA
+══════════════════════════════════════════════════════════════════════════════ */
+.desktop-paned {
+    background-color: #030a0a;
+}
+
+/* ── Side panels ───────────────────────────────────────────────────────────── */
+.side-panel {
+    background-color: #071414;
+    border: 1px solid #0d3d35;
+    border-radius: 2px;
+    padding: 6px;
+}
+.side-panel-right {
+    background-color: #071414;
+    border: 1px solid #0d3d35;
+    border-radius: 2px;
+    padding: 6px;
+}
+.panel-section-title {
+    color: #00ffe1;
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    padding: 4px 0 4px 2px;
+    border-bottom: 1px solid #0d3d35;
+    margin-bottom: 6px;
+}
+.kv-key {
+    color: #80cfc5;
+    font-size: 10px;
+}
+.kv-value {
+    color: #b0fff0;
+    font-size: 10px;
+}
+
+/* ── Progress / metric bars ────────────────────────────────────────────────── */
+.metric-label {
+    color: #b0fff0;
+    font-size: 10px;
+}
+.metric-pct {
+    color: #00ffe1;
+    font-size: 10px;
+}
+progress, progressbar {
+    min-height: 6px;
+    border-radius: 2px;
+}
+progressbar trough {
+    background-color: #1a4a44;
+    border-radius: 2px;
+    min-height: 6px;
+    border: none;
+}
+progressbar progress {
+    background-color: #00ffe1;
+    border-radius: 2px;
+    min-height: 6px;
+}
+progressbar.warn progress {
+    background-color: #ff9900;
+}
+progressbar.danger progress {
+    background-color: #ff3366;
+}
+
+/* ── Terminal area ─────────────────────────────────────────────────────────── */
+.terminal-outer {
+    background-color: #071414;
+    border: 1px solid #0d3d35;
+    border-radius: 2px;
+}
+notebook {
+    background-color: #030a0a;
+}
+notebook header {
+    background-color: #000e0c;
+    border-bottom: 1px solid #0d3d35;
+    padding: 2px 4px;
+}
+notebook header tabs tab {
+    background-color: #030a0a;
+    color: #80cfc5;
+    border: 1px solid #0d3d35;
+    border-bottom: none;
+    border-radius: 2px 2px 0 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    margin-right: 2px;
+}
+notebook header tabs tab:checked {
+    background-color: #071414;
+    color: #00ffe1;
+    border-color: #00c4ac;
+}
+notebook header tabs tab:hover {
+    background-color: #1a4a44;
+    color: #00ffe1;
+}
+.new-tab-button {
+    background: none;
+    border: 1px solid #0d3d35;
+    border-radius: 2px;
+    color: #80cfc5;
+    font-size: 14px;
+    padding: 0 6px;
+    min-height: 20px;
+}
+.new-tab-button:hover {
+    color: #00ffe1;
+    border-color: #00c4ac;
+}
+
+/* ── File manager ──────────────────────────────────────────────────────────── */
+.fs-path-bar {
+    background-color: #030a0a;
+    border: 1px solid #0d3d35;
+    border-radius: 2px;
+    padding: 2px 6px;
+    margin-bottom: 4px;
+    color: #80cfc5;
+    font-size: 10px;
+}
+.fs-up-button {
+    background: none;
+    border: none;
+    color: #00ffe1;
+    font-size: 16px;
+    padding: 0 4px;
+    min-height: 20px;
+}
+.fs-up-button:hover {
+    color: #00ff88;
+}
+.fs-list {
+    background-color: #030a0a;
+}
+.fs-row {
+    background-color: transparent;
+    border-radius: 2px;
+    padding: 1px 4px;
+}
+.fs-row:hover {
+    background-color: rgba(0,255,225,0.06);
+}
+.fs-row:selected {
+    background-color: rgba(0,255,225,0.14);
+}
+.fs-name-dir {
+    color: #00ff88;
+    font-size: 11px;
+}
+.fs-name-file {
+    color: #b0fff0;
+    font-size: 11px;
+}
+.fs-name-link {
+    color: #ff9900;
+    font-style: italic;
+    font-size: 11px;
+}
+
+/* ── Status bar ────────────────────────────────────────────────────────────── */
+.statusbar {
+    background-color: #000e0c;
+    border-top: 1px solid #0d3d35;
+    padding: 2px 10px;
+    font-size: 10px;
+    color: #80cfc5;
+    min-height: 22px;
+}
+.statusbar-ok {
+    color: #00ffe1;
+    letter-spacing: 2px;
+}
+.kbd-hint {
+    color: #406a64;
+    font-size: 10px;
+}
